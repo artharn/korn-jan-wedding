@@ -1,0 +1,452 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <div id="wedding-app">
+  <style>
+    #wedding-app{--paper:#faf7ef;--ink:#29382f;--olive:#526b48;--gold:#b28b43;--line:#dfdfd0;--muted:#72786d;font-family:"Leelawadee UI","Thonburi","Tahoma",sans-serif;color:var(--ink);background:var(--paper);max-width:1240px;margin:auto;padding:28px;border-radius:24px}
+    #wedding-app *{box-sizing:border-box}
+    #wedding-app button,#wedding-app input,#wedding-app select{font:inherit}
+    #wedding-app button{cursor:pointer}
+    #wedding-app button:disabled{opacity:.4;cursor:default}
+    #wedding-app button:focus-visible,#wedding-app input:focus-visible,#wedding-app select:focus-visible,#wedding-app [tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    #wedding-app header{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:10px 0 26px}
+    #wedding-app .eyebrow{letter-spacing:3px;font-size:11px;color:var(--gold);font-weight:700}
+    #wedding-app h1{font-family:"Georgia","Thonburi",serif;font-size:clamp(26px,4vw,42px);font-weight:400;margin:10px 0}
+    #wedding-app p{line-height:1.8;margin:6px 0}
+    #wedding-app .subtitle{color:var(--muted);font-size:14px}
+    #wedding-app .monogram{width:84px;height:84px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:38px Georgia,serif;flex-shrink:0}
+    #wedding-app .update{display:inline-block;margin-top:8px;font-size:11px;color:var(--olive);padding:5px 10px;background:#edf1e5;border-radius:20px}
+    #wedding-app .searchbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 28px #29382f05}
+    #wedding-app .searchlabel{display:block;font-size:16px;font-weight:700;margin-bottom:10px}
+    #wedding-app .searchrow{display:flex;gap:10px}
+    #wedding-app input{width:100%;min-width:0;border:1px solid #cbd2c3;padding:14px 16px;border-radius:9px;background:#fcfcf8;color:var(--ink)}
+    #wedding-app .clear{background:#eef1e9;border:0;border-radius:9px;padding:10px 16px;color:var(--olive);white-space:nowrap}
+    #wedding-app .hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.8}
+    #wedding-app .layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:20px;margin-top:22px;align-items:start}
+    #wedding-app .panel{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+    #wedding-app .panelhead{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+    #wedding-app h2{margin:0;font-size:18px}
+    #wedding-app .tag{font-size:11px;padding:5px 9px;background:#f1eee3;color:#796440;border-radius:20px;white-space:nowrap}
+    #wedding-app .maptools{display:flex;align-items:center;gap:6px;padding:10px 16px;flex-wrap:wrap}
+    #wedding-app .maptools button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:6px;min-height:36px}
+    #wedding-app .maptools span{color:var(--muted);font-size:11px;margin-left:auto}
+    #wedding-app .mapviewport{overflow:auto;padding:8px;background:#f7f7f2;max-height:650px}
+    #wedding-app svg{display:block;height:auto;max-width:none}
+    #wedding-app .table{cursor:pointer}
+    #wedding-app .table .seat{fill:#fff;stroke:#b0b4a8;stroke-width:1}
+    #wedding-app .table .disc{fill:#fff;stroke:#899786;stroke-width:1.5;transition:fill .15s,stroke .15s}
+    #wedding-app .table text{fill:#29382f;font-weight:700;font-size:19px;pointer-events:none}
+    #wedding-app .table:hover .disc,#wedding-app .table:focus .disc{fill:#edf2e4;stroke:#526b48;stroke-width:2.5}
+    #wedding-app .table.match .disc{fill:#f8edc9;stroke:#b28b43;stroke-width:2.5}
+    #wedding-app .table.active .disc{fill:#526b48;stroke:#334c2b;stroke-width:3}
+    #wedding-app .table.active text{fill:#fff}
+    #wedding-app .table.active .seat{fill:#e2ead9;stroke:#526b48}
+    #wedding-app .legend{padding:12px 18px;display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--muted)}
+    #wedding-app .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle;border:1px solid #899786}
+    #wedding-app .mapnote{font-size:11px;padding:0 18px 16px;color:var(--muted);line-height:1.8}
+    #wedding-app .right{display:grid;gap:18px}
+    #wedding-app .results{max-height:340px;overflow:auto;padding:8px 12px}
+    #wedding-app .empty{text-align:center;padding:25px 14px;font-size:13px;color:var(--muted);line-height:1.8}
+    #wedding-app .result{width:100%;display:flex;align-items:center;text-align:left;border:0;border-bottom:1px solid #eceee6;background:#fff;padding:12px 8px;gap:12px;color:var(--ink)}
+    #wedding-app .result:hover{background:#f5f7ef}
+    #wedding-app .num{background:#eef2e7;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font:20px Georgia,serif;color:var(--olive);flex-shrink:0}
+    #wedding-app .result strong{display:block;font-size:14px}
+    #wedding-app .result small{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.7}
+    #wedding-app .arrow{margin-left:auto;color:var(--gold)}
+    #wedding-app .selector{padding:16px 18px;border-bottom:1px solid var(--line)}
+    #wedding-app select{width:100%;padding:11px;border:1px solid var(--line);background:#fcfcf8;border-radius:8px;color:var(--ink)}
+    #wedding-app .detail{padding:20px}
+    #wedding-app .tablehero{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+    #wedding-app .bignum{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--olive);color:#fff;font:32px Georgia,serif;flex-shrink:0}
+    #wedding-app .tablehero h3{margin:0 0 5px;font-size:16px;line-height:1.6}
+    #wedding-app .tablehero small{color:var(--muted)}
+    #wedding-app .location{padding:12px 14px;background:#f3f5ed;border-left:3px solid var(--olive);font-size:13px;line-height:1.8;border-radius:0 8px 8px 0}
+    #wedding-app .notice{padding:10px 12px;background:#fff6dd;color:#7a6028;border-radius:8px;margin-top:10px;font-size:12px;line-height:1.8}
+    #wedding-app .alternatives{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+    #wedding-app .alternatives button{background:#fff;border:1px solid #d8bf80;border-radius:6px;padding:6px 10px;color:#705820}
+    #wedding-app .guesttitle{display:flex;justify-content:space-between;margin:20px 0 8px;font-size:13px;font-weight:700}
+    #wedding-app .guestlist{list-style:none;padding:0;margin:0;max-height:300px;overflow:auto}
+    #wedding-app .guestlist li{padding:9px 0;border-bottom:1px solid #edf0e7;font-size:13px;display:flex;align-items:center;gap:8px}
+    #wedding-app .guestlist li.selected{color:#526b48;font-weight:700;background:#f3f6ed}
+    #wedding-app .count{margin-left:auto;font-size:10px;color:var(--muted);white-space:nowrap}
+    #wedding-app .bullet{width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0}
+    #wedding-app footer{padding:22px 0 4px;display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:11px;color:var(--muted);line-height:1.8}
+    #wedding-app .download{border:1px solid var(--line);color:var(--olive);background:transparent;border-radius:8px;padding:10px 14px;white-space:nowrap}
+    #wedding-app details{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.8}
+    #wedding-app summary{cursor:pointer;color:#796440}
+    @media(max-width:850px){#wedding-app{padding:18px;border-radius:12px}#wedding-app .layout{grid-template-columns:1fr}#wedding-app .right{grid-template-columns:1fr 1fr;align-items:start}#wedding-app .monogram{width:64px;height:64px;font-size:30px}}
+    @media(max-width:560px){#wedding-app{padding:14px}#wedding-app header{padding:4px 0 18px}#wedding-app .monogram{display:none}#wedding-app .right{grid-template-columns:1fr}#wedding-app .searchbox{padding:15px}#wedding-app footer{flex-direction:column;align-items:flex-start}#wedding-app .panelhead{padding:15px}}
+    @media(prefers-reduced-motion:reduce){#wedding-app *{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+
+  <header>
+    <div>
+      <div class="eyebrow">WELCOME TO OUR WEDDING</div>
+      <h1>ยินดีต้อนรับสู่วันพิเศษของเรา</h1>
+      <p class="subtitle">ค้นหาชื่อของคุณ แล้วดูหมายเลขโต๊ะและตำแหน่งที่นั่งได้เลย</p>
+      <span class="update">รายชื่อจาก Excel และแผนผังฉบับแนบล่าสุด</span>
+    </div>
+    <div class="monogram" aria-hidden="true">♡</div>
+  </header>
+
+  <section class="searchbox" aria-label="ค้นหาโต๊ะของแขก">
+    <label class="searchlabel" for="guest-search">คุณนั่งโต๊ะไหน?</label>
+    <div class="searchrow">
+      <input id="guest-search" type="search" placeholder="พิมพ์ชื่อ / ชื่อกลุ่ม / เลขโต๊ะ เช่น พี่บอล หรือ SCG" autocomplete="off">
+      <button class="clear" id="clear-search" type="button">ล้าง</button>
+    </div>
+    <p class="hint">ค้นหาได้แม้พิมพ์ชื่อบางส่วน · หากชื่อซ้ำหลายโต๊ะ โปรดตรวจสอบกลุ่มหรือสอบถามผู้ดูแลหน้างาน</p>
+  </section>
+
+  <div class="layout">
+    <section class="panel" aria-label="แผนผังโต๊ะ">
+      <div class="panelhead">
+        <h2>แผนผังโต๊ะ</h2><span class="tag">ชั้น 2 · 23 โต๊ะ + สำรอง</span>
+      </div>
+      <div class="maptools">
+        <button id="zoom-out" type="button" aria-label="ย่อแผนผัง">−</button>
+        <button id="zoom-in" type="button" aria-label="ขยายแผนผัง">+</button>
+        <button id="zoom-reset" type="button">ดูทั้งหมด</button>
+        <span>แตะโต๊ะเพื่อดูรายชื่อ · ขยายแล้วเลื่อนดูได้</span>
+      </div>
+      <div class="mapviewport" id="map-viewport">
+        <svg id="seating-map" viewBox="0 0 656 462" width="100%" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="map-title map-description">
+          <title id="map-title">แผนผังโต๊ะงานแต่ง ชั้น 2 ตามภาพแนบล่าสุด</title>
+          <desc id="map-description">เวทีอยู่ด้านบน ทางเข้าอยู่ด้านขวา ห้องเจ้าสาวอยู่ด้านล่าง โต๊ะ 2 และ 4 อยู่แถวขวาบน โต๊ะ 3 และ 5 อยู่แถวถัดลงมา เลือกหมายเลขโต๊ะเพื่อดูรายชื่อ</desc>
+          <defs>
+            <pattern id="wedding-stairs" width="7" height="8" patternUnits="userSpaceOnUse">
+              <rect width="7" height="8" fill="#ddceb0"/>
+              <path d="M0 0V8" stroke="#b3a68c" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="1" y="1" width="654" height="460" rx="3" fill="#fffdf8"/>
+          <path d="M39 4H655V367H568V378H290V461H198V399H1V101H32V378H39Z" fill="none" stroke="#bcbcaf" stroke-width="1.5"/>
+
+          <rect x="39" y="4" width="72" height="208" fill="#faf0b6" stroke="#b6b29c"/>
+          <rect x="39" y="236" width="72" height="142" fill="#dfcfb2" stroke="#b6b29c"/>
+          <rect x="39" y="212" width="72" height="24" fill="url(#wedding-stairs)" stroke="#b6b29c"/>
+          <rect x="111" y="236" width="21" height="62" fill="url(#wedding-stairs)" stroke="#b6b29c"/>
+
+          <rect x="221" y="4" width="67" height="58" fill="#dfcfb2" stroke="#b6b29c"/>
+          <path d="M288 4H426V71H400Q358 110 316 71H288Z" fill="#dfcfb2" stroke="#b6b29c"/>
+          <rect x="563" y="4" width="92" height="161" fill="#dfcfb2" stroke="#b6b29c"/>
+          <rect x="568" y="165" width="87" height="202" fill="#dfcfb2" stroke="#b6b29c"/>
+          <rect x="426" y="174" width="40" height="65" fill="#dfcfb2" stroke="#b6b29c"/>
+
+          <rect x="290" y="195" width="54" height="145" fill="#faf0b6" stroke="#b6b29c"/>
+          <rect x="373" y="195" width="53" height="145" fill="#faf0b6" stroke="#b6b29c"/>
+          <path d="M111 298H290M111 378H290M111 4V212M132 212V298M111 62H288" stroke="#d4d4c6" fill="none"/>
+
+          <rect x="290" y="378" width="119" height="23" fill="#faf0b6" stroke="#b6b29c"/>
+          <rect x="290" y="401" width="136" height="18" fill="url(#wedding-stairs)" stroke="#b6b29c"/>
+          <path d="M290 419H426V461H290V419M333 419V400Q357 381 381 400V419" fill="#dfcfb2" stroke="#b6b29c"/>
+          <rect x="290" y="378" width="15" height="23" fill="url(#wedding-stairs)"/>
+          <rect x="409" y="378" width="17" height="23" fill="url(#wedding-stairs)"/>
+          <rect x="1" y="312" width="31" height="23" fill="url(#wedding-stairs)" stroke="#b6b29c"/>
+          <rect x="1" y="387" width="32" height="33" fill="#faf0b6"/>
+
+          <g fill="#554e3e" text-anchor="middle" font-family="Tahoma,sans-serif">
+            <text x="358" y="40" font-size="16" font-weight="700">Stage</text>
+            <text x="358" y="139" font-size="13">Dancefloor</text>
+            <text x="254" y="31" font-size="11">นักดนตรี</text>
+            <text x="76" y="310" font-size="14">Bar</text>
+            <text x="609" y="95" font-size="11">ห้องเพื่อนเจ้าสาว</text>
+            <text x="446" y="209" font-size="7">ห้องควบคุม</text>
+            <text x="585" y="252" font-size="12" transform="rotate(-90 585 252)">Backdrop</text>
+            <text x="358" y="446" font-size="12">ห้องเจ้าสาว</text>
+            <text x="244" y="446" font-size="21" fill="#526b48" font-weight="700">ชั้น 2</text>
+            <text x="633" y="256" font-size="12" font-weight="700">ทางเข้า</text>
+            <text x="632" y="399" font-size="11">ทางออก</text>
+          </g>
+          <path d="M655 210V237" stroke="#526b48" stroke-width="4"/>
+          <path d="M646 230H631M631 230L638 224M631 230L638 236" stroke="#526b48" stroke-width="2" fill="none"/>
+          <path d="M655 374V401" stroke="#777e70" stroke-width="3"/>
+          <path d="M620 379H644M644 379L637 373M644 379L637 385" stroke="#777e70" stroke-width="2" fill="none"/>
+          <g id="table-layer"></g>
+          <g transform="translate(538 255)">
+            <circle r="24" fill="none" stroke="#babdae" stroke-dasharray="3 3"/>
+            <circle r="17" fill="#f0eee5" stroke="#999f90"/>
+            <text text-anchor="middle" y="4" font-family="Tahoma,sans-serif" font-size="9" fill="#77796c">สำรอง</text>
+          </g>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#526b48"></i>โต๊ะที่เลือก</span>
+        <span><i class="dot" style="background:#f8edc9"></i>โต๊ะที่พบ / โต๊ะที่นั่งได้ตามหมายเหตุ</span>
+        <span><i class="dot" style="background:#fff"></i>โต๊ะอื่น</span>
+      </div>
+      <div class="mapnote">ผังวาดใหม่ตามภาพแนบล่าสุด ไม่ใช่มาตราส่วนจริง · โต๊ะสำรองไม่มีรายชื่อในไฟล์</div>
+    </section>
+
+    <div class="right">
+      <section class="panel">
+        <div class="panelhead"><h2>ผลการค้นหา</h2><span class="tag" id="result-count">รอค้นหา</span></div>
+        <div id="search-results" class="results" aria-live="polite"></div>
+      </section>
+      <section class="panel" id="table-detail-panel">
+        <div class="panelhead"><h2>โต๊ะของคุณ</h2><span class="tag" id="detail-tag">เลือกโต๊ะ</span></div>
+        <div class="selector">
+          <label for="table-select" class="hint" style="display:block;margin:0 0 7px">หรือเลือกจากหมายเลขโต๊ะ</label>
+          <select id="table-select"><option value="">เลือกโต๊ะเพื่อดูรายละเอียด</option></select>
+        </div>
+        <div id="table-detail" class="detail" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+
+  
+
+  <footer>
+    <div>
+      ข้อมูลจาก Excel ฉบับแนบล่าสุด: 23 โต๊ะ · 206 รายการชื่อ (รวมรายการซ้ำ ไม่ใช่ยอดคนยืนยัน)<br>
+      หากค้นหาไม่พบ กรุณาสอบถามผู้ดูแลหน้างาน · เว็บมีรายชื่อแขก ควรแชร์เฉพาะผู้เกี่ยวข้อง
+    </div>
+    <button id="download-html" class="download" type="button">↓ บันทึกเว็บ HTML</button>
+  </footer>
+
+  <script>
+  (() => {
+    const root = document.getElementById("wedding-app");
+    const originalMarkup = root.outerHTML;
+    const $ = selector => root.querySelector(selector);
+
+    // ใช้ชื่อกลุ่มและรายชื่อจากคอลัมน์ของ Excel ล่าสุดโดยตรง
+    const tables = [
+      {id:1,name:"เพื่อน SNR",guests:["ซินดี้","พี่โปรตอน","พราว","น้องเจล","กวาง","พี่เอิง","พี่ออมสิน","น้องโมนี่","น้องไอซ์"]},
+      {id:2,name:"เพื่อน SWU",guests:["ถุงแป้ง","ลลิล","แฟนลลิล","ซิ้ว","มิ้ว","พลอย","แฟนพลอย","กิ้บ","แฟนกิ้บ"]},
+      {id:3,name:"เพื่อน SCC-SWU",guests:["พี่ติส","พี่ภู","โอม","น้องมินต์","ธอร์","แฟนธอร์","แตงกวา","กุ๊กกิ๊ก"]},
+      {id:4,name:"เพื่อนเจ้าสาว&SNR",guests:["เน็ต","แอ๊นท์","ส้ม","มุข","พี่หยก","เป้","ขวัญ","เอมมี่"]},
+      {id:5,name:"FRESH-SWU",guests:["ปาย","ดิว","โฟม","ฮิม","แบม","แตงกวา","พี่มุก","พี่ก้าว","พี่ยุต","พี่ฮิวโก้"]},
+      {id:6,name:"ญาติฝั่งเจ้าบ่าว VIP",guests:["พ่อ","แม่","พี่กั๊ก","พี่ตรี","พ่อพี่ตรี","แม่พี่ตรี","น้องตริน","ปู่นรงค์","พี่เสือ","แฟนพี่เสือ"]},
+      {id:7,name:"ญาติฝั่งเจ้าบ่าว VIP",guests:["พี่แจ็ค","แฟนพี่แจ็ค","ป้าสาคร (ญาติ)","ป้าสาคร (ญาติ)","อาหนุ่ย","อาฝน","ลูกอาหนุ่ย1","ลูกอาหนุ่ย2","อาม่าอู๋"]},
+      {id:8,name:"ญาติฝั่งเจ้าสาว VIP",guests:["ม่าจุ","โกวเจ้","พี่ปลา","ป่าป๊า","มี่มี๊","พ่อพี่หญิง","แม่พี่หญิง","พี่ปาล์ม","แม่พี่ปาล์ม"]},
+      {id:9,name:"ญาติฝั่งเจ้าสาว VIP",guests:["อาแปะ","อาอึ๊ม","น้องดรีม","เจ็ก","ซิ่ม","ตั่วโกว","เจ้หยก","อาโกว"]},
+      {id:10,name:"เพื่อนพ่อเจ้าบ่าว",guests:["Dream Music","Dream Music","คุณปรา และครอบครัว","คุณปรา และครอบครัว","Landco","Landco","น้าขวัญ","แฟนน้าขวัญ"]},
+      {id:11,name:"เพื่อนเกษตร",note:"นั่งได้ทั้งโต๊ะ 11 และ 12 ตามหมายเหตุใน Excel",allowed:[11,12],guests:["เพ้น","แฟนเพ้น","นน","แฟนนน","บูบู","เติ้ล","เจมส์","แฟนเจม","ภพ","แฟนภพ"]},
+      {id:12,name:"เพื่อนเกษตร",note:"นั่งได้ทั้งโต๊ะ 11 และ 12 ตามหมายเหตุใน Excel",allowed:[11,12],guests:["พอร์ช","พลอย","แจ๊ส","แฟนแจ๊ส","แนน","ปาย","พระราม","แฟนพระราม","กาย","ซอ"]},
+      {id:13,name:"เพื่อนเทพศิรินทร์",note:"นั่งได้โต๊ะ 13, 14 และ 15 ตามหมายเหตุใน Excel",allowed:[13,14,15],guests:["จิ","ปุน แฟนจิ","เก้า","แฟนเก้า","จ้อบ","อีส","แทน","เฟิร์ส"]},
+      {id:14,name:"เพื่อนเทพศิรินทร์",note:"นั่งได้โต๊ะ 13, 14 และ 15 ตามหมายเหตุใน Excel",allowed:[13,14,15],guests:["แจ๊กกี้","เจ๋ง","แฟนเจ๋ง","เอฟ","แฟนเอฟ","เบนซ์","อุ้ย","นายเด้บ","แฟนนายเด้บ"]},
+      {id:15,name:"เพื่อนเทพศิรินทร์",note:"นั่งได้โต๊ะ 13, 14 และ 15 ตามหมายเหตุใน Excel",allowed:[13,14,15],guests:["ปอ","แฟนปอ","ซัน","กาย","เอิร์ธ","นาย z","ต้า"]},
+      {id:16,name:"SCG-LL",guests:["พี่บอล","พี่เคิล","แฟนพี่เคิล","พี่ยา","พี่บอล พล","แฟน พี่บอล พล","ลูก พี่บอล พล","พี่เอมม่า","พี่เอมม่า"]},
+      {id:17,name:"SCG-TPE",guests:["พี่เอ็ม","นุ่น","แฟนนุ่น","พี่ทีม","พี่แพร","พี่เจ๋ง","แฟนพี่เจ๋ง","กัปตัน","พี่อาร์ม","พี่อิม"]},
+      {id:18,name:"SCG-GIR",guests:["พี่เบล","พี่บอสเล็ก","พี่นัท","พี่นัท","จีโอ้","พี่ปลื้ม","พี่กัน","พี่ตัง","พี่กิ๊บ (rent)","แฟนพี่กิ๊บ"]},
+      {id:19,name:"ญาติฝั่งเจ้าบ่าว",guests:["พี่ทา","พี่ยุ","กุ๊กกิ๊ก","พี่มาย","พี่ทราย","น้องมีน","น้าเมฆ","มีนา","มีตัง"]},
+      {id:20,name:"เพื่อนแม่เจ้าสาว1",guests:["อี๊ติ๊ก","อี๊กุ้ง","อี๊กุ้ง2","ลุงพงษ์","ป้าปุ้ย","ลุงอำนาจ","อาปุ้ม","หมีเพื่อนแม่","เจ้โหน๊งเพื่อนแม่"]},
+      {id:21,name:"เพื่อนแม่เจ้าสาว2",guests:["อาสยาม","อาเก่ง","หัวหอม","ต้นหอม","อาพร","ปังปอนด์","อี๊เปิ้ล","อี๊เปิ้ล"]},
+      {id:22,name:"เพื่อนแม่เจ้าบ่าว1",guests:["ป้าเล็ก","น้องนิว","ป้าวิ และครอบครัว","ป้าวิ และครอบครัว","ป้าอ๋อย และครอบครัว","ป้าอ๋อย และครอบครัว","ป้านวลน้อย","ป้าเก่ง (แม่จ้อบ)","ป้าสาคร (ภานุ)"]},
+      {id:23,name:"เพื่อนแม่เจ้าบ่าว2",guests:["พี่โย","ป้าอ้วน","ป้าไก่","ป้าจิ๋ม","น้ายา","น้ากฤษ","ป้าอี๊ด และครอบครัว","ป้าอี๊ด และครอบครัว","ป้าภา","พี่รุน"]}
+    ];
+
+    const positions = {
+      1:[452,123],2:[486,74],3:[486,171],4:[540,74],5:[540,171],
+      6:[400,230],7:[400,304],8:[318,230],9:[318,304],
+      10:[151,99],11:[200,99],12:[249,99],
+      13:[151,164],14:[200,164],15:[249,164],
+      16:[151,231],17:[200,231],18:[249,231],
+      19:[151,341],20:[200,341],21:[249,341],
+      22:[79,99],23:[79,164]
+    };
+    const locations = {
+      1:"ด้านขวาของ Dancefloor ใกล้เวที อยู่ถัดลงมาทางซ้ายของโต๊ะ 2",
+      2:"โซนขวาด้านบน ใกล้เวที อยู่ทางซ้ายของโต๊ะ 4 และเหนือโต๊ะ 3",
+      3:"โซนขวาแถวถัดลงมา อยู่ใต้โต๊ะ 2 ทางซ้ายของโต๊ะ 5 ใกล้ห้องควบคุม",
+      4:"โซนขวาด้านบน อยู่ทางขวาของโต๊ะ 2 เหนือโต๊ะ 5 ใกล้ห้องเพื่อนเจ้าสาว",
+      5:"โซนขวาแถวถัดลงมา อยู่ใต้โต๊ะ 4 ทางขวาของโต๊ะ 3 เหนือโซน Backdrop",
+      6:"แถวกลางฝั่งขวา ใต้ Dancefloor ใกล้ห้องควบคุม อยู่เหนือโต๊ะ 7",
+      7:"แถวกลางฝั่งขวา อยู่ใต้โต๊ะ 6 ใกล้โซนห้องเจ้าสาวด้านล่าง",
+      8:"แถวกลางฝั่งซ้าย ใต้ Dancefloor อยู่เหนือโต๊ะ 9",
+      9:"แถวกลางฝั่งซ้าย อยู่ใต้โต๊ะ 8 ใกล้โซนห้องเจ้าสาวด้านล่าง",
+      10:"กลุ่มโต๊ะฝั่งซ้าย แถวบนสุด อยู่ทางซ้ายของโต๊ะ 11",
+      11:"กลุ่มโต๊ะฝั่งซ้าย แถวบนสุด อยู่ระหว่างโต๊ะ 10 และ 12",
+      12:"กลุ่มโต๊ะฝั่งซ้าย แถวบนสุด อยู่ทางขวาของโต๊ะ 11 ใกล้เวที",
+      13:"กลุ่มโต๊ะฝั่งซ้าย แถวที่ 2 ใต้โต๊ะ 10 อยู่ทางซ้ายของโต๊ะ 14",
+      14:"กลุ่มโต๊ะฝั่งซ้าย แถวที่ 2 ใต้โต๊ะ 11 อยู่ระหว่างโต๊ะ 13 และ 15",
+      15:"กลุ่มโต๊ะฝั่งซ้าย แถวที่ 2 ใต้โต๊ะ 12 อยู่ทางขวาของโต๊ะ 14",
+      16:"กลุ่มโต๊ะฝั่งซ้าย แถวที่ 3 ใต้โต๊ะ 13 ใกล้ Bar",
+      17:"กลุ่มโต๊ะฝั่งซ้าย แถวที่ 3 ใต้โต๊ะ 14 อยู่ระหว่างโต๊ะ 16 และ 18",
+      18:"กลุ่มโต๊ะฝั่งซ้าย แถวที่ 3 ใต้โต๊ะ 15 อยู่ทางขวาของโต๊ะ 17",
+      19:"กลุ่มโต๊ะฝั่งซ้าย แถวล่างสุด อยู่ติดโซน Bar ทางซ้ายของโต๊ะ 20",
+      20:"กลุ่มโต๊ะฝั่งซ้าย แถวล่างสุด อยู่ระหว่างโต๊ะ 19 และ 21",
+      21:"กลุ่มโต๊ะฝั่งซ้าย แถวล่างสุด อยู่ทางขวาของโต๊ะ 20 ใกล้โต๊ะ 9",
+      22:"แถบสีเหลืองซ้ายสุด อยู่เหนือโต๊ะ 23 และเหนือโซน Bar",
+      23:"แถบสีเหลืองซ้ายสุด อยู่ใต้โต๊ะ 22 และเหนือโซน Bar"
+    };
+
+    const escape = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const normalize = value => String(value).normalize("NFC").toLocaleLowerCase().replace(/\s+/g,"").replace(/[๐-๙]/g,c=>String("๐๑๒๓๔๕๖๗๘๙".indexOf(c)));
+    const grouped = list => {
+      const counts=new Map();
+      list.forEach(name=>counts.set(name,(counts.get(name)||0)+1));
+      return [...counts].map(([name,count])=>({name,count}));
+    };
+    const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let activeId=null,matchedIds=new Set(),zoom=1,searchTimer;
+    const select=$("#table-select");
+    select.innerHTML='<option value="">เลือกโต๊ะเพื่อดูรายละเอียด</option>'+tables.map(t=>`<option value="${t.id}">โต๊ะ ${t.id} · ${escape(t.name)}</option>`).join("");
+
+    const layer=$("#table-layer");
+    layer.innerHTML=tables.map(t=>{
+      const [x,y]=positions[t.id];
+      let chairs="";
+      for(let i=0;i<8;i++){
+        const a=i*Math.PI/4,sx=Math.sin(a)*24,sy=-Math.cos(a)*24;
+        chairs+=`<rect class="seat" x="${sx-3}" y="${sy-3}" width="6" height="6" rx="1" transform="rotate(${i*45} ${sx} ${sy})"/>`;
+      }
+      return `<g class="table" data-table="${t.id}" transform="translate(${x} ${y})" role="button" tabindex="0" aria-label="โต๊ะ ${t.id} ${escape(t.name)}" aria-pressed="false"><title>โต๊ะ ${t.id} · ${escape(t.name)}</title><circle r="25" fill="transparent"/>${chairs}<circle class="disc" r="17"/><text text-anchor="middle" dominant-baseline="central">${t.id}</text></g>`;
+    }).join("");
+
+    function paintMap(){
+      root.querySelectorAll(".table").forEach(el=>{
+        const id=Number(el.dataset.table);
+        el.classList.toggle("active",id===activeId);
+        el.classList.toggle("match",matchedIds.has(id));
+        el.setAttribute("aria-pressed",id===activeId?"true":"false");
+      });
+    }
+
+    function chooseTable(id,guest=""){
+      const t=tables.find(t=>t.id===Number(id));
+      if(!t){
+        activeId=null;select.value="";
+        $("#detail-tag").textContent="เลือกโต๊ะ";
+        $("#table-detail").innerHTML='<div class="empty">แตะโต๊ะบนแผนผัง<br>หรือค้นหาชื่อเพื่อดูโต๊ะของคุณ</div>';
+        paintMap();return;
+      }
+      activeId=t.id;select.value=String(t.id);
+      $("#detail-tag").textContent="โต๊ะ "+t.id;
+      const guests=grouped(t.guests);
+      const sameNameTables=guest?tables.filter(other=>other.guests.some(n=>normalize(n)===normalize(guest))):[];
+      $("#table-detail").innerHTML=`
+        <div class="tablehero">
+          <div class="bignum">${t.id}</div>
+          <div><h3>${escape(t.name)}</h3><small>${guest?"พบชื่อ: "+escape(guest):"รายชื่อประจำโต๊ะตาม Excel"}</small></div>
+        </div>
+        <div class="location"><strong>ตำแหน่งโต๊ะ</strong><br>${escape(locations[t.id])}</div>
+        ${t.note?`<div class="notice">${escape(t.note)}<br>รายชื่อด้านล่างแสดงตามคอลัมน์โต๊ะ ${t.id} ในไฟล์
+          <div class="alternatives">${t.allowed.map(n=>`<button type="button" data-alternative="${n}">ดูโต๊ะ ${n}</button>`).join("")}</div>
+        </div>`:""}
+        ${sameNameTables.length>1?`<div class="notice">ชื่อ “${escape(guest)}” พบที่โต๊ะ ${sameNameTables.map(o=>o.id).join(", ")} โปรดตรวจสอบกลุ่มหรือสอบถามผู้ดูแลหน้างาน</div>`:""}
+        <div class="guesttitle"><span>รายชื่อประจำโต๊ะ</span><span>${t.guests.length} รายการ</span></div>
+        <ul class="guestlist">${guests.map(g=>`<li class="${guest&&normalize(g.name)===normalize(guest)?"selected":""}"><span class="bullet"></span><span>${escape(g.name)}</span>${g.count>1?`<span class="count">${g.count} รายการในไฟล์</span>`:""}</li>`).join("")}</ul>
+        ${guests.some(g=>g.count>1)?'<p class="hint">ชื่อซ้ำภายในโต๊ะแสดงรวมพร้อมจำนวนรายการ โดยไม่ได้ลบข้อมูลหรือยืนยันว่าเป็นคนเดียวกัน</p>':""}
+      `;
+      $("#table-detail").querySelectorAll("[data-alternative]").forEach(button=>{
+        button.addEventListener("click",()=>chooseTable(Number(button.dataset.alternative)));
+      });
+      paintMap();
+      if(zoom>1){
+        const [x,y]=positions[t.id],v=$("#map-viewport"),w=$("#seating-map").getBoundingClientRect().width;
+        v.scrollTo({left:x/656*w-v.clientWidth/2,top:y/656*w-v.clientHeight/2,behavior:reducedMotion()?"auto":"smooth"});
+      }
+    }
+
+    function search(){
+      const q=normalize($("#guest-search").value);
+      matchedIds=new Set();
+      const results=$("#search-results");
+      if(!q){
+        results.innerHTML='<div class="empty">เริ่มพิมพ์ชื่อของคุณด้านบน<br>หรือแตะหมายเลขโต๊ะบนแผนผัง</div>';
+        $("#result-count").textContent="รอค้นหา";paintMap();return;
+      }
+      const tableQuery=q.match(/^(?:โต๊ะ|โต๊ะที่)?(\d+)$/),found=[];
+      tables.forEach(t=>{
+        if(tableQuery){
+          if(t.id===Number(tableQuery[1]))found.push({table:t,name:t.name,isTable:true,count:0});
+          return;
+        }
+        grouped(t.guests).forEach(g=>{
+          if(normalize(g.name).includes(q))found.push({table:t,name:g.name,isTable:false,count:g.count});
+        });
+        if(normalize(t.name).includes(q)&&!found.some(f=>f.table.id===t.id))
+          found.push({table:t,name:t.name,isTable:true,count:0});
+      });
+      found.sort((a,b)=>{
+        const ae=normalize(a.name)===q?0:1,be=normalize(b.name)===q?0:1;
+        return ae-be||a.table.id-b.table.id;
+      });
+      found.forEach(f=>(f.table.allowed||[f.table.id]).forEach(id=>matchedIds.add(id)));
+      $("#result-count").textContent=found.length+" ผลลัพธ์";
+      results.innerHTML=found.length?found.map((f,i)=>`
+        <button type="button" class="result" data-result="${i}">
+          <span class="num">${f.table.id}</span>
+          <span><strong>${escape(f.name)}</strong><small>โต๊ะ ${f.table.id} · ${escape(f.table.name)}${f.count>1?" · "+f.count+" รายการชื่อซ้ำ":""}${f.table.allowed?" · นั่งได้ "+f.table.allowed.join("/"):''}</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>`).join(""):'<div class="empty">ยังไม่พบชื่อหรือโต๊ะที่ค้นหา<br>ลองพิมพ์ชื่อบางส่วน หรือสอบถามผู้ดูแลหน้างาน</div>';
+      results.querySelectorAll("[data-result]").forEach(button=>{
+        button.addEventListener("click",()=>{
+          const f=found[Number(button.dataset.result)];
+          chooseTable(f.table.id,f.isTable?"":f.name);
+          if(window.innerWidth<560)$("#table-detail-panel").scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
+        });
+      });
+      results.scrollTop=0;paintMap();
+    }
+
+    layer.addEventListener("click",event=>{
+      const table=event.target.closest("[data-table]");
+      if(table)chooseTable(Number(table.dataset.table));
+    });
+    layer.addEventListener("keydown",event=>{
+      const table=event.target.closest("[data-table]");
+      if(table&&(event.key==="Enter"||event.key===" ")){
+        event.preventDefault();chooseTable(Number(table.dataset.table));
+      }
+    });
+    $("#guest-search").addEventListener("input",()=>{
+      clearTimeout(searchTimer);searchTimer=setTimeout(search,100);
+    });
+    $("#clear-search").addEventListener("click",()=>{
+      clearTimeout(searchTimer);$("#guest-search").value="";search();chooseTable(null);$("#guest-search").focus();
+    });
+    select.addEventListener("change",()=>chooseTable(select.value));
+
+    function resizeMap(){
+      $("#seating-map").style.width=(zoom*100)+"%";
+      $("#zoom-in").disabled=zoom>=2.5;
+      $("#zoom-out").disabled=zoom<=1;
+    }
+    $("#zoom-in").addEventListener("click",()=>{zoom=Math.min(2.5,zoom+.25);resizeMap()});
+    $("#zoom-out").addEventListener("click",()=>{zoom=Math.max(1,zoom-.25);resizeMap()});
+    $("#zoom-reset").addEventListener("click",()=>{
+      zoom=1;resizeMap();$("#map-viewport").scrollTo({left:0,top:0});
+    });
+    let resizeTimer;
+    window.addEventListener("resize",()=>{
+      clearTimeout(resizeTimer);
+      resizeTimer=setTimeout(resizeMap,150);
+    });
+
+    $("#download-html").addEventListener("click",()=>{
+      const blob=new Blob([
+        '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ค้นหาโต๊ะงานแต่ง</title>',
+        originalMarkup
+      ],{type:"text/html;charset=utf-8"});
+      const url=URL.createObjectURL(blob),a=document.createElement("a");
+      a.href=url;a.download="wedding-seating-latest.html";
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),15000);
+    });
+
+    chooseTable(null);search();resizeMap();
+  })();
+  </script>
+</div>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
